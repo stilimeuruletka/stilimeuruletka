@@ -1405,7 +1405,7 @@
 .friendsListScroll {
   position: absolute;
   inset: 0;
-  padding: 146px 16px 22px;
+  padding: 158px 16px 22px;
   overflow-y: auto;
   z-index: 1;
 }
@@ -1480,7 +1480,7 @@
 
 .friendsListCard {
   position: relative;
-  width: 100%;
+  width: 94%;
   max-width: 520px;
   margin: 0 auto 14px;
   aspect-ratio: 1248 / 685;
@@ -1493,7 +1493,7 @@
 .friendsListCardName {
   position: absolute;
   left: 12%;
-  top: 32%;
+  top: 33%;
   width: 48%;
   font-family: var(--font-uncage);
   font-size: clamp(6px, 1.6vw, 12px);

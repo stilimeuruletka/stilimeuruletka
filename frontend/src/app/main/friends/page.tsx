@@ -18,6 +18,8 @@ type TelegramSdkWindow = Window & {
   };
 };
 
+const CARD_IMAGES = ["/IMG_1368.PNG", "/IMG_1369.PNG", "/IMG_1370.PNG"];
+
 function getBackendBase() {
   const raw = process.env.NEXT_PUBLIC_BACKEND_URL;
   return raw ? raw.replace(/\/+$/, "") : "";
@@ -78,9 +80,16 @@ export default function FriendsPage() {
   const load = useCallback(async () => {
     const initData = getInitData();
     if (!initData) {
-      // ВРЕМЕННО: пустое состояние для предпросмотра (демо-друзья отключены)
-      setFriends([]);
-      setCount(0);
+      // ВРЕМЕННО: демо-друзья для предпросмотра (вернуть пустое состояние после показа)
+      const demo: FriendItem[] = [
+        { tg_user_id: 101, username: "stylny_drug", photo_url: null, created_at: "" },
+        { tg_user_id: 102, username: "milana_style", photo_url: null, created_at: "" },
+        { tg_user_id: 103, username: "ksenia_chic", photo_url: null, created_at: "" },
+        { tg_user_id: 104, username: "alina_fashion", photo_url: null, created_at: "" },
+        { tg_user_id: 105, username: null, photo_url: null, created_at: "" }
+      ];
+      setFriends(demo);
+      setCount(demo.length);
       return;
     }
 
@@ -149,12 +158,12 @@ export default function FriendsPage() {
               </button>
             </div>
           )}
-          {friends.map((f) => (
+          {friends.map((f, i) => (
             <div key={f.tg_user_id} className={styles.friendsListCard}>
-              <Image src="/IMG_1368.PNG" alt="" fill className={styles.friendsListCardImage} sizes="(max-width: 520px) 92vw, 520px" quality={90} />
+              <Image src={CARD_IMAGES[i % CARD_IMAGES.length]} alt="" fill className={styles.friendsListCardImage} sizes="(max-width: 520px) 92vw, 520px" quality={90} />
               <div className={styles.friendsListCardName}>{f.username ? `@${f.username.replace(/^@/, "")}` : `tg:${f.tg_user_id}`}</div>
               <div className={styles.friendsListCardAvatar}>
-                {f.photo_url ? <img src={f.photo_url} alt="" width={1} height={1} draggable="false" /> : null}
+                <img src={f.photo_url ?? "/IMG_2803.PNG"} alt="" width={1} height={1} draggable="false" />
               </div>
             </div>
           ))}
