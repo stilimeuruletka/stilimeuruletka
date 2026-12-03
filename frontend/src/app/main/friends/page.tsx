@@ -80,16 +80,8 @@ export default function FriendsPage() {
   const load = useCallback(async () => {
     const initData = getInitData();
     if (!initData) {
-      // ВРЕМЕННО: демо-друзья для предпросмотра (вернуть пустое состояние после показа)
-      const demo: FriendItem[] = [
-        { tg_user_id: 101, username: "stylny_drug", photo_url: null, created_at: "" },
-        { tg_user_id: 102, username: "milana_style", photo_url: null, created_at: "" },
-        { tg_user_id: 103, username: "ksenia_chic", photo_url: null, created_at: "" },
-        { tg_user_id: 104, username: "alina_fashion", photo_url: null, created_at: "" },
-        { tg_user_id: 105, username: null, photo_url: null, created_at: "" }
-      ];
-      setFriends(demo);
-      setCount(demo.length);
+      setFriends([]);
+      setCount(0);
       return;
     }
 
