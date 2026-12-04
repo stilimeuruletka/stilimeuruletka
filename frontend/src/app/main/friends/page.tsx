@@ -155,7 +155,19 @@ export default function FriendsPage() {
               <Image src={CARD_IMAGES[i % CARD_IMAGES.length]} alt="" fill className={styles.friendsListCardImage} sizes="(max-width: 520px) 92vw, 520px" quality={90} />
               <div className={styles.friendsListCardName}>{f.username ? `@${f.username.replace(/^@/, "")}` : `tg:${f.tg_user_id}`}</div>
               <div className={styles.friendsListCardAvatar}>
-                <img src={f.photo_url ?? "/IMG_2803.PNG"} alt="" width={1} height={1} draggable="false" />
+                <img
+                  src={f.photo_url || "/IMG_2803.PNG"}
+                  alt=""
+                  width={1}
+                  height={1}
+                  draggable="false"
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    if (image.dataset.fallbackApplied) return;
+                    image.dataset.fallbackApplied = "true";
+                    image.src = "/IMG_2803.PNG";
+                  }}
+                />
               </div>
             </div>
           ))}

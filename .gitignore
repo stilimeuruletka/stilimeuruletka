@@ -17,3 +17,6 @@ IMG_*.PNG
 !public/*.png
 !public/*.jpg
 !public/*.jpeg
+!frontend/public/IMG_1369.PNG
+!frontend/public/IMG_1370.PNG
+!frontend/public/IMG_2803.PNG
