@@ -8,9 +8,15 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 80, 85, 90, 95, 100],
     deviceSizes: [360, 390, 414, 520, 640, 750, 828, 1080],
     imageSizes: [24, 32, 44, 52, 64, 88, 128, 176, 220, 260, 320, 420, 520],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [
+      { protocol: "https", hostname: "t.me", pathname: "/i/userpic/**" },
+      { protocol: "https", hostname: "telesco.pe" },
+      { protocol: "https", hostname: "*.telesco.pe" }
+    ],
     unoptimized: false
   },
   async headers() {

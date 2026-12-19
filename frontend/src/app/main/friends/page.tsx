@@ -40,6 +40,7 @@ export default function FriendsPage() {
   const router = useRouter();
   const [friends, setFriends] = useState<FriendItem[]>([]);
   const [count, setCount] = useState<number | null>(null);
+  const [brokenAvatars, setBrokenAvatars] = useState<Record<number, boolean>>({});
 
   const handleCopyReferral = async () => {
     const w = window as TelegramSdkWindow;
@@ -155,18 +156,18 @@ export default function FriendsPage() {
               <Image src={CARD_IMAGES[i % CARD_IMAGES.length]} alt="" fill className={styles.friendsListCardImage} sizes="(max-width: 520px) 92vw, 520px" quality={90} />
               <div className={styles.friendsListCardName}>{f.username ? `@${f.username.replace(/^@/, "")}` : `tg:${f.tg_user_id}`}</div>
               <div className={styles.friendsListCardAvatar}>
-                <img
-                  src={f.photo_url || "/IMG_2803.PNG"}
+                <Image
+                  src={brokenAvatars[f.tg_user_id] || !f.photo_url ? "/IMG_2803.PNG" : f.photo_url}
                   alt=""
-                  width={1}
-                  height={1}
-                  draggable="false"
-                  onError={(event) => {
-                    const image = event.currentTarget;
-                    if (image.dataset.fallbackApplied) return;
-                    image.dataset.fallbackApplied = "true";
-                    image.src = "/IMG_2803.PNG";
-                  }}
+                  fill
+                  sizes="120px"
+                  quality={80}
+                  className={styles.friendsListCardAvatarImage}
+                  onError={() =>
+                    setBrokenAvatars((prev) =>
+                      prev[f.tg_user_id] ? prev : { ...prev, [f.tg_user_id]: true }
+                    )
+                  }
                 />
               </div>
             </div>

@@ -1526,6 +1526,11 @@
   display: block;
 }
 
+.friendsListCardAvatarImage {
+  object-fit: cover;
+  object-position: center;
+}
+
 /* ══════════ СТРАНИЦА ПОДРОБНОЙ ИСТОРИИ (/main/historyspin) ══════════ */
 .historySpinPage {
   width: 100%;
