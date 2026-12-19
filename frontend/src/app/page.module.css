@@ -1480,7 +1480,7 @@
 
 .friendsListCard {
   position: relative;
-  width: 94%;
+  width: 92%;
   max-width: 520px;
   margin: 0 auto 14px;
   aspect-ratio: 1248 / 685;
@@ -1488,6 +1488,10 @@
 
 .friendsListCardImage {
   object-fit: contain;
+  width: calc(100% + 1px) !important;
+  height: calc(100% + 6px) !important;
+  top: -6px !important;
+  left: -1px !important;
 }
 
 .friendsListCardName {

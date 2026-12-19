@@ -156,12 +156,10 @@ export default function FriendsPage() {
               <Image src={CARD_IMAGES[i % CARD_IMAGES.length]} alt="" fill className={styles.friendsListCardImage} sizes="(max-width: 520px) 92vw, 520px" quality={90} />
               <div className={styles.friendsListCardName}>{f.username ? `@${f.username.replace(/^@/, "")}` : `tg:${f.tg_user_id}`}</div>
               <div className={styles.friendsListCardAvatar}>
-                <Image
+                <img
                   src={brokenAvatars[f.tg_user_id] || !f.photo_url ? "/IMG_2803.PNG" : f.photo_url}
                   alt=""
-                  fill
-                  sizes="120px"
-                  quality={80}
+                  loading="lazy"
                   className={styles.friendsListCardAvatarImage}
                   onError={() =>
                     setBrokenAvatars((prev) =>
