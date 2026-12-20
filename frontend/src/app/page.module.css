@@ -1953,7 +1953,7 @@
   position: absolute;
   left: 50%;
   right: auto;
-  top: 40%;
+  top: 35%;
   bottom: auto;
   transform: translate(-50%, -50%);
   display: flex;
@@ -2061,7 +2061,6 @@
   aspect-ratio: 1;
   position: relative;
   margin-top: 26px;
-  transform: translateX(8px);
   touch-action: manipulation;
   z-index: 4;
 }
@@ -2085,7 +2084,6 @@
 .rouletteWheelArt {
   position: absolute;
   inset: 0;
-  transform: translateY(-16px);
 }
 
 .rouletteWheelComposite {
@@ -2889,7 +2887,7 @@
    Android и другие устройства не затрагиваются):
    видео растянуто на весь экран, крутка опущена. */
 :global(.is-iphone-tall) .rouletteStage {
-  top: 57%;
+  top: 52%;
 }
 
 :global(.is-iphone-tall) .spinResultTopHeader {
