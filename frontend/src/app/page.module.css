@@ -1492,7 +1492,7 @@
   width: calc(100% + 1px) !important;
   height: calc(100% + 6px) !important;
   top: -6px !important;
-  left: 0 !important;
+  left: -0.5px !important;
 }
 
 .friendsListCardName {
@@ -1514,7 +1514,7 @@
 
 .friendsListCardAvatar {
   position: absolute;
-  right: 13%;
+  right: calc(13% - 0.5px);
   top: 29%;
   width: calc(28% + 1px);
   aspect-ratio: 1;
