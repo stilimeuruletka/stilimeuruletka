@@ -1408,6 +1408,7 @@
   padding: 158px 16px 22px;
   overflow-y: auto;
   z-index: 1;
+  clip-path: inset(calc(70px + min(520px, 100vh * 9 / 16) * 0.0864) 0 0 0);
 }
 
 .friendsListEmpty {
@@ -1491,7 +1492,7 @@
   width: calc(100% + 1px) !important;
   height: calc(100% + 6px) !important;
   top: -6px !important;
-  left: -1px !important;
+  left: 0 !important;
 }
 
 .friendsListCardName {
@@ -1513,9 +1514,9 @@
 
 .friendsListCardAvatar {
   position: absolute;
-  right: 14.5%;
-  top: 31%;
-  width: calc(26% + 1px);
+  right: 13%;
+  top: 29%;
+  width: calc(28% + 1px);
   aspect-ratio: 1;
   border-radius: 999px;
   overflow: hidden;
