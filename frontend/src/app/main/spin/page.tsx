@@ -288,9 +288,9 @@ export default function RoulettePage() {
     };
   }, []);
 
-  // Колесо показываем уже на 11-й секунде ролика, не дожидаясь его окончания.
+  // Колесо показываем уже на 10-й секунде ролика, не дожидаясь его окончания.
   useEffect(() => {
-    const id = window.setTimeout(() => setIntroDone(true), 11000);
+    const id = window.setTimeout(() => setIntroDone(true), 10000);
     return () => window.clearTimeout(id);
   }, []);
 
