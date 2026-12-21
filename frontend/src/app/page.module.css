@@ -1515,7 +1515,7 @@
 .friendsListCardAvatar {
   position: absolute;
   right: calc(13% - 1px);
-  top: 29%;
+  top: calc(29% - 2px);
   width: calc(28% + 1px);
   aspect-ratio: 1;
   border-radius: 999px;
