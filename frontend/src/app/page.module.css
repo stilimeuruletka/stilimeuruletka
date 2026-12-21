@@ -1360,7 +1360,7 @@
 .friendsListHeaderImage {
   object-fit: contain;
   object-position: top center;
-  transform: scale(0.98);
+  transform: translateX(0.001px) scale(0.981);
   transform-origin: top center;
 }
 
@@ -1514,7 +1514,7 @@
 
 .friendsListCardAvatar {
   position: absolute;
-  right: calc(13% - 0.5px);
+  right: calc(13% - 1px);
   top: 29%;
   width: calc(28% + 1px);
   aspect-ratio: 1;
