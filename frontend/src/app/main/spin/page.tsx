@@ -589,6 +589,7 @@ export default function RoulettePage() {
             >
               <WheelArt />
             </div>
+            <div className={styles.roulettePointer} aria-hidden="true" />
           </button>
           {error && (
             <div className={styles.rouletteHud} aria-live="polite">
