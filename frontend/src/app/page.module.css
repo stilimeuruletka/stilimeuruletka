@@ -1360,7 +1360,7 @@
 .friendsListHeaderImage {
   object-fit: contain;
   object-position: top center;
-  transform: translateX(0.5px) scale(0.981);
+  transform: translateX(0.4px) scale(0.979);
   transform-origin: top center;
 }
 
