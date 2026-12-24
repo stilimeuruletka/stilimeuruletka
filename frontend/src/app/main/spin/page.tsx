@@ -462,16 +462,16 @@ export default function RoulettePage() {
     startSpinRef.current = startSpin;
   }, [startSpin]);
 
-  // Первый спин — автоматический: рулетка «вылетает» на 8-й секунде ролика
-  // (или по его окончании), затем сама крутится и останавливается на нужном
-  // слоте — это и есть крутка. Доп. крутки ролик не перезапускают.
+  // Первый спин — автоматический: как только колесо появляется по центру,
+  // оно сразу крутится и останавливается на нужном слоте — это и есть крутка.
+  // Доп. крутки ролик не перезапускают.
   useEffect(() => {
     if (!introDone) return;
     const id = window.setTimeout(() => {
       if (autoSpinDoneRef.current) return;
       autoSpinDoneRef.current = true;
       void startSpinRef.current();
-    }, 700);
+    }, 0);
     return () => window.clearTimeout(id);
   }, [introDone]);
 
